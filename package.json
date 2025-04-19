@@ -1,7 +1,6 @@
 {
   "name": "servidor-pista-musical",
   "version": "1.0.0",
-  "type": "module",
   "main": "server.js",
   "keywords": [],
   "author": "",
@@ -13,7 +12,7 @@
     "socket.io": "^4.8.1",
     "ws": "^8.18.1",
     "cors": "^2.8.5",
-    "node": "16"
+    "node": "16.x"
   },
   "scripts": {
     "start": "node server.js"
