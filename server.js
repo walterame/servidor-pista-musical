@@ -1,7 +1,7 @@
-import express from "express";
-import { WebSocketServer as Server } from "ws";
-import cors from "cors";
-import { createServer } from "http";
+const express = require ("express");
+const { WebSocketServer : Server } = require ("ws");
+const cors = require ("cors");
+const { createServer } = require ("http");
 
 const app = express();
 app.use(cors());
