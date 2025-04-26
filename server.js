@@ -478,8 +478,43 @@ wss.on("connection", (ws) => {
             });
             console.log(`🔔 Reactivando pulsadores sin fallos en la sala ${sala}`);
             
-        }
+        } else if (data.tipo === "reconectar"){
+          const { jugadorID, salaCodigo } = data;
 
+          const salaReconectar = salas[salaCodigo];
+          if (!salaReconectar) {
+            ws.send(JSON.stringify({ tipo: "error", mensaje: "Sala no encontrada para reconexión." }));
+            return;
+          }
+
+          // Buscar jugador
+          const jugador = salaReconectar.jugadores.find(j => j.id === jugadorID);
+          if (!jugador) {
+            ws.send(JSON.stringify({ tipo: "error", mensaje: "Jugador no encontrado para reconexión." }));
+            return;
+          }
+
+          // Reasociar el WebSocket actual a ese jugador
+          jugador.ws = ws;
+          jugador.estado = "reconectado"; // opcional, por si querés llevar control
+          console.log(`Jugador ${jugador.nombre} reconectado a sala ${salaCodigo}.`);
+
+          // Confirmar reconexión exitosa
+          ws.send(JSON.stringify({
+            tipo: "reconexion-exitosa",
+            jugador: {
+              id: jugador.id,
+              nombre: jugador.nombre,
+              avatar: jugador.avatar,
+              isReady: jugador.isReady
+            },
+            salaCodigo,
+            salaCompleta: salaReconectar.jugadores.length >= 2, // o como determines que está lista
+            pistaActual: salaReconectar.pistaActual || 0
+          }));
+          
+        }      
+      
     });
 
     ws.on("close", () => {
